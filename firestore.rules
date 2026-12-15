@@ -1,0 +1,66 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function secret() { return get(/databases/$(database)/documents/secrets/join).data; }
+    function signedIn() { return request.auth != null; }
+    function isMember() { return signedIn() && exists(/databases/$(database)/documents/members/$(request.auth.uid)); }
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+
+    // The trip code and organiser code live here. Nobody can read them from the website.
+    match /secrets/{d} { allow read, write: if false; }
+
+    // Joining: you can only create your own member record, and only with the right trip code.
+    match /members/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.code == secret().code
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40;
+      allow update: if signedIn() && request.auth.uid == uid && request.resource.data.code == resource.data.code;
+      allow delete: if isAdmin();
+    }
+
+    // Organiser: unlocked with the organiser code.
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid && request.resource.data.code == secret().adminCode;
+    }
+
+    // Setup: everyone on the trip reads it, only the organiser changes it.
+    match /players/{id} { allow read: if isMember(); allow write: if isAdmin(); }
+    match /courses/{id} { allow read: if isMember(); allow write: if isAdmin(); }
+    match /teams/{id}   { allow read: if isMember(); allow write: if isAdmin(); }
+    match /config/{id}  { allow read: if isMember(); allow write: if isAdmin(); }
+
+    // Scores: anyone on the trip can enter and correct them.
+    match /scores/{id} {
+      allow read: if isMember();
+      allow write: if isMember() && request.resource.data.keys().hasOnly(['round','player','holes','updatedAt','by']);
+      allow delete: if isAdmin();
+    }
+    match /teamscores/{id} {
+      allow read: if isMember();
+      allow write: if isMember() && request.resource.data.keys().hasOnly(['team','holes','updatedAt','by']);
+      allow delete: if isAdmin();
+    }
+    // Bets: placed by the person themselves, only while the house has the book open
+    // and before the closing time. Nobody can edit a bet after it's placed (price locked).
+    function betting() { return get(/databases/$(database)/documents/config/betting).data; }
+    function bookOpen() {
+      return betting().open == true
+        && (!('closesAt' in betting()) || betting().closesAt == null || request.time.toMillis() < betting().closesAt);
+    }
+    match /bets/{id} {
+      allow read: if isMember();
+      allow create: if isMember() && bookOpen()
+        && request.resource.data.keys().hasOnly(['uid','bettor','market','sel','selName','stake','num','den','price','placedAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.placedAt == request.time
+        && request.resource.data.market in ['gold','spoon','team']
+        && request.resource.data.stake is number && request.resource.data.stake > 0
+        && request.resource.data.stake <= ('bank' in betting() ? betting().bank : 25)
+        && request.resource.data.num is number && request.resource.data.den is number && request.resource.data.den > 0;
+      allow update: if false;
+      allow delete: if isAdmin() || (isMember() && resource.data.uid == request.auth.uid && bookOpen());
+    }
+  }
+}

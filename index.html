@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1d4a33">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gold Jacket">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Gold Jacket · Da Nang 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1712);--ink:light-dark(#14211a,#eaf1ec);--mut:light-dark(#5c6b62,#9fb2a6);
+--line:light-dark(#e2e8e3,#24362b);--soft:light-dark(#f2f6f3,#15241b);
+--g:#1d4a33;--g2:light-dark(#2a6648,#5fb488);--gold:#c9a227;--goldsoft:light-dark(#fbf3d9,#3a3215);--red:light-dark(#b3362b,#ff8a7d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{background:var(--g);color:#fff}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;padding:28px 0 20px}
+header h1{font-size:clamp(34px,7vw,52px);font-weight:800}
+header h1 b{color:var(--gold)}
+.sub{color:#cfe0d5;margin-top:6px}
+.lead{background:var(--gold);color:#1b1503;border-radius:12px;padding:12px 18px;min-width:200px}
+.lead small{display:block;font-weight:600;font-size:13px}
+.lead strong{font:800 28px/1.1 Archivo,sans-serif;display:block}
+.lead span{font-size:14px;font-weight:600}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{color:#dbe8df;text-decoration:none;padding:12px 11px;font-weight:600;border-radius:10px 10px 0 0;white-space:nowrap;flex:none}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+main{padding:20px 0 64px}
+section[hidden],[hidden]{display:none!important}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.pill{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:600;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.pill[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.note{background:var(--goldsoft);border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:15px}
+.err{background:light-dark(#fde8e6,#3a1714);color:light-dark(#7c1d14,#ffc9c2)}
+.muted{color:var(--mut)}
+.small{font-size:14px}
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;color:var(--mut);font-weight:600;text-align:left;padding:8px 6px;border-bottom:2px solid var(--line)}
+td{padding:12px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.num{text-align:center;font-variant-numeric:tabular-nums}
+th.num{text-align:center}
+.tot{font:800 22px Archivo,sans-serif}
+.pos{font-weight:700;width:44px;color:var(--mut)}
+tr.row{cursor:pointer}
+tr.row:hover td{background:var(--soft)}
+tr.first td{background:var(--goldsoft)}
+tr.first .pos{color:var(--ink)}
+.nm{font-weight:700}
+.nm small{display:block;font-weight:500;color:var(--mut);font-size:13px}
+.thru{display:block;font-size:12px;color:var(--mut);font-weight:500;font-family:Inter,sans-serif}
+.spoon{display:inline-block;font-size:11px;font-weight:700;background:var(--soft);color:var(--mut);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.det td{background:var(--soft);padding:12px}
+.strip{display:grid;grid-template-columns:70px repeat(18,minmax(0,1fr)) 44px;gap:2px;font-size:12px;align-items:center;margin:2px 0}
+.strip b{font-weight:600;color:var(--mut)}
+.c{text-align:center;padding:3px 0;border-radius:4px;background:var(--bg)}
+.p0{color:var(--mut)}.p3{background:var(--gold);color:#1b1503;font-weight:700}.p4{background:var(--g);color:#fff;font-weight:700}
+.holes{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin:0 0 16px}
+.holes button{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:8px;font-weight:700}
+.holes .done{background:var(--soft);color:var(--g2)}
+.holes .cur{background:var(--g);color:#fff;border-color:var(--g)}
+.hole{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.hh{background:var(--g);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;gap:8px}
+.hh h2{font-size:30px}
+.hh span{color:#cfe0d5;font-weight:600}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:14px 16px;border-top:1px solid var(--line)}
+.pr:first-of-type{border-top:0}
+.dots{color:var(--gold);letter-spacing:2px;font-size:13px;margin-left:4px}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-size:24px;font-weight:700;line-height:1}
+.step .v{width:44px;text-align:center;font:800 28px Archivo,sans-serif}
+.step .pk{font-size:15px;width:44px}
+.step .pk[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.pts{width:58px;text-align:center;border-radius:10px;padding:6px 0;background:var(--soft);font-weight:700;font-size:13px}
+.pts b{display:block;font:800 22px Archivo,sans-serif}
+.pts.p3{background:var(--gold);color:#1b1503}.pts.p4{background:var(--g);color:#fff}
+.nav2{display:flex;justify-content:space-between;gap:8px;padding:12px 16px;background:var(--soft)}
+.nav2 button{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--g);color:#fff;font-weight:700}
+.nav2 button:disabled{opacity:.35}
+.status{font-size:14px;margin:10px 0 0;min-height:21px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.box{border:1px solid var(--line);border-radius:14px;padding:16px}
+.box h3{font-size:20px;margin-bottom:10px}
+label{font-size:14px;font-weight:600;color:var(--mut);display:block;margin:6px 0}
+input[type=text],input[type=number],input[type=password],select{font-size:16px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);min-height:44px;width:100%;color:var(--ink)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--g);vertical-align:middle}
+.card18{display:grid;grid-template-columns:44px repeat(9,minmax(0,1fr));gap:3px;align-items:center;margin:4px 0}
+.card18 input{padding:6px 0;text-align:center;min-height:38px;font-size:16px}
+.card18 b{font-size:13px;color:var(--mut)}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font-weight:600}
+.btn.pri{background:var(--g);color:#fff;border-color:var(--g)}
+.btn.del{color:var(--red)}
+details{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:0 0 10px}
+summary{padding:14px 0;font-weight:700;cursor:pointer}
+.sect{margin:28px 0 12px;font-size:24px}
+.ptab td{padding:6px 4px}
+.scroll{overflow-x:auto}
+/* odds */
+.ticker{background:var(--g);color:#fff;border-radius:14px;padding:16px 18px;margin:0 0 20px;display:grid;gap:4px}
+.ticker small{color:#cfe0d5;font-weight:600}
+.ticker strong{font:800 24px/1.15 Archivo,sans-serif}
+.ticker strong b{color:var(--gold)}
+.price{font:800 20px Archivo,sans-serif;white-space:nowrap}
+.up{color:var(--g2);font-weight:700;font-size:13px;white-space:nowrap}
+.dn{color:var(--red);font-weight:700;font-size:13px;white-space:nowrap}
+.spark{display:block;width:90px;height:26px}
+.spark polyline{fill:none;stroke:var(--g2);stroke-width:2}
+.spark circle{fill:var(--gold)}
+/* bets */
+.bank{background:var(--g);color:#fff;border-radius:14px;padding:16px 18px;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.bank small{display:block;color:#cfe0d5;font-weight:600;font-size:13px}.bank strong{font:800 36px/1 Archivo,sans-serif;color:var(--gold);display:block}.bank span{font-size:14px;color:#cfe0d5}
+.bank p{margin:0;max-width:420px;font-size:15px}.bank p.shut{color:#ffd0c9}
+.sels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px}
+.sel{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;min-height:56px}
+.sel.on{border-color:var(--gold);background:var(--goldsoft)}.sel:disabled{opacity:.5;cursor:default}
+.slip{border:2px solid var(--gold);border-radius:14px;padding:16px;margin:16px 0;background:var(--goldsoft)}
+.slip h3{font-size:22px;margin-bottom:8px}.stakerow{display:flex;align-items:center;gap:6px;font:800 24px Archivo,sans-serif}.stakerow input{max-width:180px;font-size:22px}
+.ret{font-size:17px;margin:4px 0 12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 8px}.stats div{background:var(--soft);border-radius:10px;padding:10px}.stats small{display:block;color:var(--mut);font-size:13px}.stats b{font:800 22px Archivo,sans-serif}
+.exp{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;font-size:15px}
+.track{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}.track i{display:block;height:100%;background:var(--gold)}
+.settle{display:grid;gap:6px}.settle div{display:flex;justify-content:space-between;padding:10px 14px;background:var(--soft);border-radius:10px}.settle b{font:800 20px Archivo,sans-serif}.settle .house{background:var(--g);color:#fff}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* join */
+.join{min-height:100vh;background:var(--g);color:#fff;display:grid;place-items:center;padding:24px 16px}
+.join .card{background:var(--bg);color:var(--ink);border-radius:18px;padding:24px;width:min(100%,420px)}
+.join h1{font-size:clamp(40px,10vw,60px);font-weight:800;text-align:center;margin-bottom:6px}
+.join h1 b{color:var(--gold)}
+.join p.lede{color:#cfe0d5;text-align:center;margin:0 0 20px}
+.join .btn.pri{width:100%;margin-top:14px;font-size:17px;min-height:50px}
+@media(max-width:600px){
+ .strip{grid-template-columns:52px repeat(18,minmax(0,1fr)) 30px;font-size:10px}
+ td{padding:10px 4px}.tot{font-size:19px}
+ .step button{width:44px;height:44px}
+ .hide-s{display:none}
+}
+@media(prefers-reduced-motion:no-preference){.pts,.holes button{transition:background .15s}}
+</style>
+</head>
+<body>
+<div id="joinv" class="join" hidden>
+ <div>
+  <h1>Gold <b>Jacket</b></h1>
+  <p class="lede">Da Nang · 20 to 24 April 2027</p>
+  <form class="card" id="joinf">
+   <h2 style="font-size:24px;margin-bottom:6px">Join the trip</h2>
+   <p class="muted small" style="margin:0 0 10px">Ask the organiser for the trip code. You only do this once on each phone.</p>
+   <label for="jname">Your name</label><input id="jname" type="text" autocomplete="nickname" maxlength="40" required>
+   <label for="jcode">Trip code</label><input id="jcode" type="password" autocomplete="off" required>
+   <button class="btn pri" type="submit">Let me in</button>
+   <p id="jmsg" class="small" role="status" style="margin:10px 0 0"></p>
+   <p class="muted small" style="margin:12px 0 0">Tip: add this page to your home screen so it opens like an app. iPhone: Share, then Add to Home Screen. Android: menu, then Install app.</p>
+  </form>
+ </div>
+</div>
+
+<div id="app" hidden>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div><h1>Gold <b>Jacket</b></h1><div class="sub">Da Nang · Tue 20 to Sat 24 April 2027 · live scores</div></div>
+   <div class="lead" id="lead"><small>Order of Merit leader</small><strong>No scores yet</strong><span>First tee: Ba Na Hills</span></div>
+  </div>
+  <nav aria-label="Sections">
+   <a href="#leaderboard">Board</a><a href="#scores">Scores</a><a href="#odds">Odds</a><a href="#bets">Bets</a><a href="#scramble">Scramble</a><a href="#setup">Setup</a>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <div id="conn" class="note" hidden></div>
+
+ <section id="v-leaderboard">
+  <div class="bar" id="btabs"></div>
+  <div id="cardnote"></div>
+  <div id="board"></div>
+  <div id="spoon"></div>
+  <p class="muted small" style="margin-top:14px">Order of Merit is the total Stableford points from Golf 1, 2, 4 and 5. Handicap allowance is 95%. Tap a name to see the card.</p>
+ </section>
+
+ <section id="v-scores" hidden>
+  <div class="bar" id="srounds"></div>
+  <div id="cardnote2"></div>
+  <p style="margin:0 0 8px;font-weight:600">Who's in your group? <span class="muted" style="font-weight:500">Pick up to 4 and keep the card for all of them.</span></p>
+  <div class="bar" id="sgroup"></div>
+  <div id="sentry"></div>
+  <div class="status" id="status" role="status"></div>
+ </section>
+
+ <section id="v-odds" hidden>
+  <div id="ticker"></div>
+  <h2 class="sect" style="margin-top:0">Gold Jacket</h2>
+  <div id="mgold"></div>
+  <h2 class="sect">Wooden Spoon</h2>
+  <p class="muted" style="margin:-4px 0 12px">Lowest Order of Merit total after Golf 5.</p>
+  <div id="mspoon"></div>
+  <h2 class="sect">Scramble colours</h2>
+  <div id="mteam"></div>
+  <p class="muted small" style="margin-top:18px">Prices move after every hole. They come from 4,000 simulated finishes, using each golfer's handicap and how they are actually scoring this week, with a 10% bookmaker's margin. Bets are placed with the house, and your price is the one on the board when you bet. For entertainment only.</p>
+ </section>
+
+ <section id="v-bets" hidden>
+  <div id="bets"></div>
+  <div class="status" id="betmsg" role="status"></div>
+ </section>
+
+ <section id="v-scramble" hidden>
+  <h2 class="sect" style="margin-top:0">Golf 3 · Montgomerie Links scramble</h2>
+  <p class="muted" style="margin:-4px 0 16px">Teams of four, everyone plays the best shot. Its own prize, not part of the Order of Merit. Net score is gross minus the team handicap.</p>
+  <div id="tboard"></div>
+  <h2 class="sect">Enter a team score</h2>
+  <div class="bar" id="tpick"></div>
+  <div id="tentry"></div>
+  <div class="status" id="tstatus" role="status"></div>
+ </section>
+
+ <section id="v-setup" hidden>
+  <div id="setup"></div>
+ </section>
+</main>
+</div>
+
+<div id="cfgv" class="join" hidden><div class="card"><h2>Almost there</h2><p>This site isn't connected to its Firebase project yet. Paste your project's settings into <b>firebase-config.js</b>, as described in the README.</p></div></div>
+
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getAuth,signInAnonymously,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,collection,onSnapshot,setDoc,deleteDoc,getDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import {firebaseConfig} from './firebase-config.js';
+
+const ROUNDS=[
+ {n:1,date:'Tue 20 Apr',course:'Ba Na Hills Golf Club',oom:true},
+ {n:2,date:'Wed 21 Apr',course:'Legend Da Nang (Norman course)',oom:true},
+ {n:3,date:'Thu 22 Apr',course:'Montgomerie Links, twilight from 3pm',oom:false},
+ {n:4,date:'Fri 23 Apr',course:'Vinpearl Nam Hoi An',oom:true},
+ {n:5,date:'Sat 24 Apr',course:'Laguna Lang Co',oom:true}];
+const OOM=ROUNDS.filter(r=>r.oom);
+const DEF_PAR=[4,4,3,5,4,4,3,4,5,4,3,4,5,4,4,3,5,4];
+const DEF_SI=[7,3,15,1,11,5,17,9,13,8,16,2,12,6,10,18,4,14];
+const COLOURS={Red:'#c8372d',Blue:'#2f5fb3',Yellow:'#e0b400',Black:'#222222',White:'#f2f2f2',Green:'#2a8a55'};
+const TRIP_PLAYERS=[['zac','Zac',0,'5/1'],['thomo','Thomo',12,'7/1'],['harrison','Harrison',12,'15/2'],['wheaty','Wheaty',13,'15/2'],['buster','Buster',13,'15/2'],['danny','Danny',23,'9/1'],['josh','Josh',26.2,'9/1'],['charlie','Charlie',30,'10/1'],['bambi','Bambi',40,'11/1'],['bruno','Bruno',40,'11/1']];
+const H=[...Array(18)].map((_,i)=>i+1);
+
+const S={players:{},courses:{},scores:{},teams:{},teamscores:{},config:{},bets:{},mk:'gold',slip:null,stake:'',slipMsg:'',
+ view:'leaderboard',btab:'oom',open:null,r:load('r',1),group:load('group',[]),hole:load('hole',1),team:load('team',null),
+ admin:false,me:null,arm:null,ready:false};
+let fs=null,uid=null,pendingWrites=0;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(k,d){try{const v=localStorage.getItem('gj.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function keep(k,v){try{localStorage.setItem('gj.'+k,JSON.stringify(v))}catch(e){}}
+
+/* ---------- golf maths ---------- */
+const num=(v,d=0)=>{const x=Number(v);return Number.isFinite(x)?x:d};
+function card(n){const c=S.courses['g'+n]||{};
+ const ok=a=>Array.isArray(a)&&a.length===18&&a.every(x=>num(x)>0);
+ return{par:ok(c.par)?c.par.map(Number):DEF_PAR,si:ok(c.si)?c.si.map(Number):DEF_SI,placeholder:!ok(c.par)||c.placeholder!==false}}
+const allowance=()=>num(S.config.settings&&S.config.settings.allowance,95);
+const ph=p=>Math.round(num(p&&p.hcp)*allowance()/100);
+function shots(h,si){if(h<0)return si>18+h?-1:0;return Math.floor(h/18)+(si<=h%18?1:0)}
+function points(g,par,s){if(g==null)return null;if(g===0)return 0;return Math.max(0,par+s-g+2)}
+function players(){return Object.entries(S.players).map(([id,p])=>({id,...p})).sort((a,b)=>num(a.order,99)-num(b.order,99)||String(a.name).localeCompare(String(b.name)))}
+const oomPlayers=()=>players().filter(p=>p.oom!==false);
+function val(col,id,h){const d=S[col][id];const v=d&&d.holes?d.holes['h'+h]:null;return typeof v==='number'?v:null}
+function roundFor(n,p){const c=card(n),P=ph(p);let pts=0,thru=0,gross=0,pu=false;const holes=[];
+ for(const h of H){const g=val('scores','g'+n+'_'+p.id,h);const s=shots(P,c.si[h-1]);const pt=points(g,c.par[h-1],s);
+  holes.push({g,pt,s});if(g!=null){thru++;pts+=pt;if(g===0)pu=true;else gross+=g}}
+ return{pts,thru,gross,pu,holes}}
+function oomTable(){return oomPlayers().map(p=>{const rs={};let tot=0,played=0;
+ for(const r of OOM){rs[r.n]=roundFor(r.n,p);tot+=rs[r.n].pts;played+=rs[r.n].thru}
+ return{p,rs,tot,played}}).sort((a,b)=>b.tot-a.tot||a.played-b.played||String(a.p.name).localeCompare(String(b.p.name)))}
+function posLabels(list,key){return list.map(x=>{const f=list.findIndex(y=>key(y)===key(x));const tie=list.filter(y=>key(y)===key(x)).length>1;return(tie?'T':'')+(f+1)})}
+const thruTxt=t=>t===18?'F':t?'thru '+t:'';
+const pcls=p=>p==null?'':p===0?'p0':p>=4?'p4':p===3?'p3':'';
+
+/* ---------- odds model ---------- */
+// Calibrated so that with no golf played it reproduces the opening odds sheet.
+const MU=h=>32-0.06*h, SD=h=>4.5+0.06*h, FORM=1.5, SIMS=4000, MARGIN=1.1, PRIOR_HOLES=36;
+function rng(seed){let s=seed|0;return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r())}
+// upto: only rounds with n < upto count as played (for "price at the start of round X"); null = everything.
+function golfState(upto){return oomPlayers().map(p=>{const rounds=OOM.map(r=>{if(upto!=null&&r.n>=upto)return{pts:0,thru:0};const s=roundFor(r.n,p);return{pts:s.pts,thru:s.thru}});return{p,P:ph(p),rounds}})}
+function simulate(state){const r=rng(20270420);const n=state.length;const win=Array(n).fill(0),last=Array(n).fill(0);if(!n)return{win,last};
+ const pre=state.map(x=>{const played=x.rounds.reduce((a,b)=>a+b.thru,0),got=x.rounds.reduce((a,b)=>a+b.pts,0);
+  const rate=(MU(x.P)/18*PRIOR_HOLES+got)/(PRIOR_HOLES+played);return{got,rate,sd:SD(x.P),rem:x.rounds.map(b=>18-b.thru)}});
+ const tot=new Float64Array(n);
+ for(let s=0;s<SIMS;s++){
+  for(let i=0;i<n;i++){const q=pre[i];const form=gauss(r)*FORM;let t=q.got+r()*1e-6;
+   for(const rem of q.rem)if(rem>0)t+=q.rate*rem+form*rem/18+gauss(r)*q.sd*Math.sqrt(rem/18);tot[i]=t}
+  let bi=0,li=0;for(let i=1;i<n;i++){if(tot[i]>tot[bi])bi=i;if(tot[i]<tot[li])li=i}win[bi]++;last[li]++}
+ return{win:win.map(x=>x/SIMS),last:last.map(x=>x/SIMS)}}
+const LADDER=[[1,10],[1,8],[1,6],[1,5],[1,4],[2,7],[1,3],[2,5],[4,9],[1,2],[4,7],[4,6],[4,5],[10,11],[1,1],[11,10],[6,5],[5,4],[11,8],[6,4],[13,8],[7,4],[15,8],[2,1],[9,4],[5,2],[11,4],[3,1],[10,3],[7,2],[4,1],[9,2],[5,1],[11,2],[6,1],[13,2],[7,1],[15,2],[8,1],[17,2],[9,1],[10,1],[11,1],[12,1],[14,1],[16,1],[18,1],[20,1],[25,1],[33,1],[40,1],[50,1],[66,1],[80,1],[100,1],[150,1],[200,1],[250,1],[500,1]];
+function price(p,settled){if(settled)return p>0.5?'Won':'Lost';if(p<=0)return 'Out';
+ const dec=1/Math.min(0.95,p*MARGIN),f=dec-1;let best=LADDER[0],e=1e9;for(const [a,b] of LADDER){const d=Math.abs(Math.log(a/b)-Math.log(f));if(d<e){e=d;best=[a,b]}}
+ return best[0]===best[1]?'Evens':best[0]+'/'+best[1]}
+const pct=p=>(p*100).toFixed(p>0&&p<0.1?1:0)+'%';
+let oddsCache={key:null,val:null};
+function market(){const key=JSON.stringify([S.players,S.scores,S.courses,S.config]);if(oddsCache.key===key)return oddsCache.val;
+ const ps=oomPlayers();const now=golfState(null);
+ const started=OOM.filter(r=>now.some(x=>x.rounds[OOM.indexOf(r)].thru>0));
+ const cur=started.length?started[started.length-1].n:null;
+ // checkpoints: start of trip, start of each round played so far, now
+ const cps=[{label:'Opening',upto:OOM[0].n}];for(const r of OOM.slice(1))if(cur!=null&&r.n<=cur)cps.push({label:'Before Golf '+r.n,upto:r.n});cps.push({label:'Now',upto:null});
+ const sims=cps.map(c=>simulate(golfState(c.upto)));
+ const settled=now.length>0&&now.every(x=>x.rounds.every(b=>b.thru===18));
+ const base=sims.length>2?sims[sims.length-2]:sims[0];
+ const rows=ps.map((p,i)=>({p,win:sims.at(-1).win[i],last:sims.at(-1).last[i],winHist:sims.map(s=>s.win[i]),lastHist:sims.map(s=>s.last[i]),winBase:base.win[i],lastBase:base.last[i]}));
+ const val={rows,cps,cur,settled};oddsCache={key,val};return val}
+
+// Before a ball is struck, the board shows the bookmaker's opening sheet; after that, the model prices it.
+function goldPrice(r,m){if(m.cur==null&&!m.settled&&parsePrice(r.p.odds))return String(r.p.odds);return price(r.win,m.settled)}
+
+/* ---------- data writes ---------- */
+function track(promise,el){pendingWrites++;showSync(el);
+ promise.then(()=>{pendingWrites--;showSync(el)}).catch(e=>{pendingWrites--;status(el,e&&e.code==='permission-denied'?"Not allowed. Rejoin with the trip code (Setup tab), or ask the organiser.":"Couldn't save: "+(e&&e.message||'unknown error'),true)})}
+function showSync(el){status(el,pendingWrites?(navigator.onLine===false?'No signal. Scores are saved on this phone and will send when you have signal.':'Saving…'):'Saved. Everyone sees it now.')}
+function setHole(col,id,base,h,v,el){if(!fs)return;
+ // write straight into local state so the screen updates instantly; Firestore also does this, and queues offline
+ const d=S[col][id]?{...S[col][id],holes:{...(S[col][id].holes||{})}}:{...base,holes:{}};d.holes['h'+h]=v;S[col]={...S[col],[id]:d};
+ track(setDoc(doc(fs,col,id),{...base,holes:{['h'+h]:v},updatedAt:Date.now(),by:String(S.me&&S.me.name||'')},{merge:true}),el);render()}
+function save(path,data){if(!fs)return;const [c,id]=path.split('/');setDoc(doc(fs,c,id),data,{merge:true}).catch(e=>toast(e&&e.code==='permission-denied'?"Only the organiser can change setup.":"Couldn't save that change."))}
+function status(el,msg,bad){const n=$(el||'#status');if(!n)return;n.textContent=msg;n.style.color=bad?'var(--red)':'var(--mut)'}
+function toast(m){const c=$('#conn');c.hidden=false;c.className='note err';c.textContent=m;clearTimeout(toast.t);toast.t=setTimeout(()=>{c.hidden=true},6000)}
+
+/* ---------- views ---------- */
+const VIEWS=['leaderboard','scores','odds','bets','scramble','setup'];
+function setView(){const v=(location.hash||'#leaderboard').slice(1);S.view=VIEWS.includes(v)?v:'leaderboard';
+ for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=='v-'+S.view;
+ for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+S.view);
+ render(true)}
+function cardNote(rounds){const bad=rounds.filter(r=>card(r.n).placeholder);if(!bad.length)return'';
+ return`<div class="note">Course cards for ${bad.map(r=>'Golf '+r.n).join(', ')} are still placeholders. Par and stroke index need confirming in Setup before tee off, or the points will be wrong.</div>`}
+const emptyMsg=()=>S.ready?'<p class="muted">No players yet. The organiser adds them in Setup.</p>':'<p class="muted">Loading the scores…</p>';
+
+function renderLead(){const t=oomTable();const el=$('#lead');
+ if(!t.length||!t.some(x=>x.played)){el.innerHTML='<small>Order of Merit leader</small><strong>No scores yet</strong><span>First tee: Ba Na Hills, Tue 20 Apr</span>';return}
+ const top=t[0],second=t[1];const gap=second?top.tot-second.tot:0;
+ el.innerHTML=`<small>Order of Merit leader</small><strong>${esc(top.p.name)} · ${top.tot} pts</strong><span>${gap>0?gap+' clear of '+esc(second.p.name):'Tied at the top'}</span>`}
+
+function renderBoard(){
+ const tabs=[['oom','Order of Merit'],...ROUNDS.map(r=>['g'+r.n,'Golf '+r.n])];
+ $('#btabs').innerHTML=tabs.map(([k,l])=>`<button class="pill" data-act="btab" data-k="${k}" aria-pressed="${S.btab===k}">${l}</button>`).join('');
+ const el=$('#board');$('#spoon').innerHTML='';
+ if(S.btab==='g3'){$('#cardnote').innerHTML='';el.innerHTML=teamBoard();return}
+ if(S.btab==='oom'){
+  $('#cardnote').innerHTML=cardNote(OOM);
+  const t=oomTable();if(!t.length){el.innerHTML=emptyMsg();return}
+  const m=market();const pr=id=>{const r=m.rows.find(x=>x.p.id===id);return r?goldPrice(r,m):''};
+  const pos=posLabels(t,x=>x.tot);const started=t.some(x=>x.played);const level=started&&t.every(x=>x.played===t[0].played);
+  el.innerHTML=`<table><thead><tr><th>Pos</th><th>Player</th>${OOM.map(r=>`<th class="num">G${r.n}</th>`).join('')}<th class="num">Total</th></tr></thead><tbody>${
+   t.map((x,i)=>`<tr class="row${i===0&&x.played?' first':''}" data-act="open" data-id="${esc(x.p.id)}" tabindex="0"><td class="pos">${pos[i]}</td><td class="nm">${esc(x.p.name)}${level&&i===t.length-1?'<span class="spoon">Spoon</span>':''}<small>Plays off ${ph(x.p)} · ${esc(pr(x.p.id))}</small></td>${
+    OOM.map(r=>{const s=x.rs[r.n];return`<td class="num">${s.thru?s.pts:'–'}<span class="thru">${s.thru&&s.thru<18?thruTxt(s.thru):''}</span></td>`}).join('')}<td class="num tot">${x.tot}</td></tr>${
+    S.open===x.p.id?`<tr class="det"><td colspan="${OOM.length+3}">${OOM.map(r=>stripRow('G'+r.n,x.rs[r.n])).join('')}</td></tr>`:''}`).join('')}</tbody></table>`;
+  if(started&&t.length>1){const L=t[t.length-1],up=t[t.length-2];const sp=m.rows.reduce((a,b)=>b.last>a.last?b:a,m.rows[0]);
+   $('#spoon').innerHTML=`<div class="box" style="margin-top:16px"><h3>Wooden Spoon</h3><p style="margin:0">${level?`${esc(L.p.name)} is holding it on ${L.tot} pts, ${up.tot-L.tot} behind ${esc(up.p.name)}. `:''}${m.settled?'':`Favourite for the Spoon: ${esc(sp.p.name)} at ${price(sp.last)}.`}</p></div>`}
+  return}
+ const n=num(S.btab.slice(1));const r=ROUNDS.find(r=>r.n===n);
+ $('#cardnote').innerHTML=`<p style="margin:0 0 12px"><b>${esc(r.date)}</b> · ${esc(r.course)} · Individual Stableford</p>`+cardNote([r]);
+ const t=oomPlayers().map(p=>({p,s:roundFor(n,p)})).sort((a,b)=>b.s.pts-a.s.pts||b.s.thru-a.s.thru);
+ if(!t.length){el.innerHTML=emptyMsg();return}
+ const pos=posLabels(t,x=>x.s.pts);
+ el.innerHTML=`<table><thead><tr><th>Pos</th><th>Player</th><th class="num">Thru</th><th class="num hide-s">Gross</th><th class="num">Points</th></tr></thead><tbody>${
+  t.map((x,i)=>`<tr class="row${i===0&&x.s.thru?' first':''}" data-act="open" data-id="${esc(x.p.id)}" tabindex="0"><td class="pos">${pos[i]}</td><td class="nm">${esc(x.p.name)}<small>Plays off ${ph(x.p)}</small></td><td class="num">${x.s.thru===18?'F':x.s.thru||'–'}</td><td class="num hide-s">${x.s.thru?(x.s.pu?x.s.gross+'+':x.s.gross):'–'}</td><td class="num tot">${x.s.pts}</td></tr>${
+   S.open===x.p.id?`<tr class="det"><td colspan="5">${stripRow('Par',null,card(n).par)}${stripRow('Score',x.s,null,'g')}${stripRow('Points',x.s)}</td></tr>`:''}`).join('')}</tbody></table>`}
+
+function stripRow(label,s,fixed,mode){
+ const cells=H.map(h=>{if(fixed)return`<span class="c muted">${fixed[h-1]}</span>`;const x=s.holes[h-1];
+  if(mode==='g')return`<span class="c">${x.g==null?'·':x.g===0?'P':x.g}</span>`;
+  return`<span class="c ${pcls(x.pt)}">${x.pt==null?'·':x.pt}</span>`}).join('');
+ const end=fixed?fixed.reduce((a,b)=>a+b,0):mode==='g'?(s.thru?s.gross+(s.pu?'+':''):''):(s.thru?s.pts:'');
+ return`<div class="strip"><b>${label}</b>${cells}<b class="num">${end}</b></div>`}
+
+/* ---------- odds view ---------- */
+function spark(hist,max){if(hist.length<2)return'';const w=90,h=26,m=max||1;
+ const pts=hist.map((p,i)=>[(i/(hist.length-1))*(w-6)+3,h-3-(p/m)*(h-6)]);
+ return`<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}"/><circle cx="${pts.at(-1)[0].toFixed(1)}" cy="${pts.at(-1)[1].toFixed(1)}" r="3"/></svg>`}
+function moveTxt(now,base,settled,from){if(settled)return'';const a=price(now),b=from||price(base);if(a===b||Math.abs(now-base)<0.003)return'<span class="muted small">No change</span>';
+ return now>base?`<span class="up">▲ in from ${b}</span>`:`<span class="dn">▼ out from ${b}</span>`}
+function marketTable(rows,key,m,opening){const max=Math.max(0.01,...rows.flatMap(r=>r[key+'Hist']));
+ return`<table><thead><tr><th>Golfer</th>${opening?'<th class="num hide-s">Opened</th>':''}<th class="num">Price</th><th class="num hide-s">Chance</th><th>Move</th><th class="hide-s">Trend</th></tr></thead><tbody>${
+  [...rows].sort((a,b)=>b[key]-a[key]).map((r,i)=>`<tr class="${i===0?'first':''}"><td class="nm">${esc(r.p.name)}<small>Plays off ${ph(r.p)}</small></td>${opening?`<td class="num hide-s muted">${esc(r.p.odds||price(r[key+'Hist'][0]))}</td>`:''}<td class="num price">${esc(key==='win'?goldPrice(r,m):price(r[key],m.settled))}</td><td class="num hide-s">${pct(r[key])}</td><td>${moveTxt(r[key],r[key+'Base'],m.settled,opening&&m.cps.length===2&&r.p.odds?String(r.p.odds):null)}</td><td class="hide-s">${spark(r[key+'Hist'],max)}</td></tr>`).join('')}</tbody></table>`}
+function renderOdds(){const ps=oomPlayers();if(!ps.length){$('#mgold').innerHTML=emptyMsg();return}
+ const m=market();const since=m.cps.length>2?m.cps[m.cps.length-2].label.toLowerCase():'the opening prices';
+ let tick='';
+ if(m.settled){const w=m.rows.reduce((a,b)=>b.win>a.win?b:a);tick=`<small>Settled</small><strong>${esc(w.p.name)} wins the <b>Gold Jacket</b></strong>`}
+ else{const mv=m.rows.map(r=>({r,d:r.win-r.winBase})).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d))[0];const fav=m.rows.reduce((a,b)=>b.win>a.win?b:a);
+  tick=`<small>Favourite</small><strong>${esc(fav.p.name)} <b>${esc(goldPrice(fav,m))}</b></strong>${mv&&Math.abs(mv.d)>=0.005?`<span>Biggest move since ${esc(since)}: ${esc(mv.r.p.name)}, ${mv.d>0?'in':'out'} from ${esc(m.cps.length===2&&mv.r.p.odds?mv.r.p.odds:price(mv.r.winBase))} to ${price(mv.r.win)}.</span>`:'<span>No golf played yet. These are the opening prices.</span>'}`}
+ $('#ticker').innerHTML=`<div class="ticker">${tick}</div>`;
+ $('#mgold').innerHTML=marketTable(m.rows,'win',m,true);
+ $('#mspoon').innerHTML=marketTable(m.rows,'last',m,false);
+ $('#mteam').innerHTML=teamMarket();
+ }
+function teamProbs(){const ts=teams().filter(t=>(t.players||[]).some(id=>S.players[id]));if(ts.length<2)return{rows:[],done:false};
+ const r=rng(424242);const st=ts.map(t=>{const s=teamRound(t);const sofar=s.thru?s.gross-s.par-s.hc*s.thru/18:0;const rate=(-4+sofar)/(18+s.thru);return{t,sofar,rate,rem:18-s.thru}});
+ const w=Array(ts.length).fill(0);
+ for(let k=0;k<SIMS;k++){let bi=0,bv=1e9;st.forEach((x,i)=>{const v=x.sofar+x.rate*x.rem+gauss(r)*3.5*Math.sqrt(x.rem/18)+r()*1e-6;if(v<bv){bv=v;bi=i}});w[bi]++}
+ return{rows:st.map((x,i)=>({t:x.t,p:w[i]/SIMS})).sort((a,b)=>b.p-a.p),done:st.every(x=>x.rem===0)}}
+function teamMarket(){const tp=teamProbs();if(!tp.rows.length)return'<p class="muted">Priced up once the scramble teams are drawn.</p>';
+ return`<table><thead><tr><th>Team</th><th class="num">Price</th><th class="num">Chance</th></tr></thead><tbody>${tp.rows.map((o,i)=>`<tr class="${i===0?'first':''}"><td class="nm"><span class="sw" style="background:${COLOURS[o.t.colour]||'#888'}"></span>${esc(o.t.name)}</td><td class="num price">${price(o.p,tp.done)}</td><td class="num">${pct(o.p)}</td></tr>`).join('')}</tbody></table>`}
+
+/* ---------- betting ---------- */
+const bank=()=>num(S.config.betting&&S.config.betting.bank,25);
+function closesAt(){const c=S.config.betting&&S.config.betting.closesAt;return typeof c==='number'&&c>0?c:null}
+function bettingOpen(){const b=S.config.betting||{};if(b.open!==true)return false;const c=closesAt();return!(c&&Date.now()>=c)}
+function parsePrice(t){if(t==='Evens')return[1,1];const m=/^(\d+)\/(\d+)$/.exec(String(t));return m?[+m[1],+m[2]]:null}
+const money=x=>'£'+(Math.round(x*100)/100).toFixed(2).replace(/\.00$/,'');
+const MARKETS={gold:'Gold Jacket',spoon:'Wooden Spoon',team:'Scramble colours'};
+function selections(mk){
+ if(mk==='team'){const tp=teamProbs();return tp.rows.map(o=>({id:o.t.id,name:String(o.t.name||''),p:o.p,price:price(o.p,tp.done),colour:o.t.colour}))}
+ const m=market();const k=mk==='gold'?'win':'last';
+ return m.rows.map(r=>({id:r.p.id,name:String(r.p.name||''),p:r[k],price:mk==='gold'?goldPrice(r,m):price(r[k],m.settled)})).sort((a,b)=>b.p-a.p)}
+function outcome(mk){
+ if(mk==='team'){const tp=teamProbs();if(!tp.done||!tp.rows.length)return{settled:false};const nets=tp.rows.map(o=>({id:o.t.id,v:teamRound(o.t).net}));const best=Math.min(...nets.map(x=>x.v));return{settled:true,winners:new Set(nets.filter(x=>x.v===best).map(x=>x.id))}}
+ if(!market().settled)return{settled:false};const t=oomTable();const v=t.map(x=>x.tot);const best=mk==='gold'?Math.max(...v):Math.min(...v);
+ return{settled:true,winners:new Set(t.filter(x=>x.tot===best).map(x=>x.p.id))}}
+const allBets=()=>Object.entries(S.bets).map(([id,b])=>({id,...b})).sort((a,b)=>tsMs(a.placedAt)-tsMs(b.placedAt));
+function tsMs(t){if(!t)return Date.now();if(typeof t.toMillis==='function')return t.toMillis();return num(t,Date.now())}
+const betReturn=b=>num(b.stake)*(1+num(b.num)/Math.max(1,num(b.den)));
+function book(){const bs=allBets();const bettors=[...new Set(bs.map(b=>b.uid))];const pot=bank()*bettors.length;
+ const oc={};for(const k in MARKETS)oc[k]=outcome(k);
+ const rows=bs.map(b=>{const o=oc[b.market]||{settled:false};let st='live',ret=0;
+  if(o.settled){if(o.winners.has(b.sel)){st='won';ret=betReturn(b)/o.winners.size}else st='lost'}return{...b,st,ret}});
+ const due=rows.reduce((a,b)=>a+b.ret,0);const scale=due>pot&&due>0?pot/due:1;
+ const allDone=bs.length>0&&[...new Set(bs.map(b=>b.market))].every(k=>oc[k]&&oc[k].settled);
+ return{bs:rows,bettors,pot,due,scale,allDone,oc}}
+function myBets(){return allBets().filter(b=>b.uid===uid)}
+const staked=()=>myBets().reduce((a,b)=>a+num(b.stake),0);
+
+function renderBets(){const el=$('#bets');const open=bettingOpen();const left=Math.max(0,bank()-staked());const c=closesAt();const mk=S.mk||'gold';
+ const sels=selections(mk);const bk=book();const nm=id=>S.players[id]?String(S.players[id].name):S.teams[id]?String(S.teams[id].name):'?';
+ const statusTxt=open?(c?`Betting is open until ${new Date(c).toLocaleString([], {weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}.`:'Betting is open.'):'Betting is closed.';
+ let h=`<div class="bank"><div><small>Your bank</small><strong>${money(left)}</strong><span>${money(staked())} staked of ${money(bank())}</span></div><p class="${open?'':'shut'}">${statusTxt} Your price is locked the moment you place the bet.</p></div>`;
+ h+=`<div class="bar">${Object.entries(MARKETS).map(([k,l])=>`<button class="pill" data-act="mk" data-k="${k}" aria-pressed="${mk===k}">${l}</button>`).join('')}</div>`;
+ if(!sels.length)h+=`<p class="muted">${mk==='team'?'This market opens once the scramble teams are drawn.':emptyMsg()}</p>`;
+ else h+=`<div class="sels">${sels.map(s=>{const can=open&&parsePrice(s.price)&&left>0;const on=S.slip&&S.slip.mk===mk&&S.slip.id===s.id;
+  return`<button class="sel${on?' on':''}" data-act="slip" data-id="${esc(s.id)}" ${can?'':'disabled'}><span class="nm">${s.colour?`<span class="sw" style="background:${COLOURS[s.colour]||'#888'}"></span>`:''}${esc(s.name)}<small>${pct(s.p)} chance</small></span><span class="price">${esc(s.price)}</span></button>`}).join('')}</div>`;
+ if(S.slip&&S.slip.mk===mk){const s=S.slip;const pp=parsePrice(s.price);const stake=num(S.stake,0);
+  h+=`<form id="slipf" class="slip"><h3>${esc(MARKETS[mk])}: ${esc(s.name)} at ${esc(s.price)}</h3>
+  <label for="stake">Stake (you have ${money(left)} left)</label><div class="stakerow"><span>£</span><input id="stake" type="number" inputmode="decimal" step="any" value="${S.stake||''}"></div>
+  <div class="bar" style="margin:10px 0">${[5,10].filter(v=>v<left).map(v=>`<button type="button" class="pill" data-act="quick" data-v="${v}">£${v}</button>`).join('')}<button type="button" class="pill" data-act="quick" data-v="${left}">All in (${money(left)})</button></div>
+  <p class="ret">${stake>0&&pp?`Returns <b>${money(stake*(1+pp[0]/pp[1]))}</b> if ${esc(s.name)} ${mk==='spoon'?'finishes last':'wins'}`:'Enter a stake to see your return'}</p>
+  <div class="bar"><button class="btn pri" type="submit">Place bet at ${esc(s.price)}</button><button class="btn" type="button" data-act="unslip">Cancel</button></div>
+  <p id="slipmsg" class="small" role="status">${esc(S.slipMsg||'')}</p></form>`}
+ // my bets
+ const mine=bk.bs.filter(b=>b.uid===uid);
+ h+=`<h2 class="sect">Your bets</h2>`+(mine.length?`<table><thead><tr><th>Bet</th><th class="num">Stake</th><th class="num">Price</th><th class="num">Return</th><th></th></tr></thead><tbody>${mine.map(b=>`<tr><td class="nm">${esc(b.selName)}<small>${esc(MARKETS[b.market]||'')}</small></td><td class="num">${money(num(b.stake))}</td><td class="num">${esc(b.price)}</td><td class="num">${b.st==='won'?`<b class="up">${money(b.ret*bk.scale)}</b>`:b.st==='lost'?'<span class="muted">Lost</span>':money(betReturn(b))}</td><td>${open&&b.st==='live'?`<button class="btn del" data-act="cancel" data-id="${esc(b.id)}">${S.arm==='b'+b.id?'Sure?':'Cancel'}</button>`:''}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">No bets yet. Pick a golfer above.</p>');
+ // the book
+ h+=`<h2 class="sect">The book</h2><div class="stats"><div><small>Pot</small><b>${money(bk.pot)}</b></div><div><small>Punters</small><b>${bk.bettors.length}</b></div><div><small>Bets</small><b>${bk.bs.length}</b></div><div><small>Staked</small><b>${money(bk.bs.reduce((a,b)=>a+num(b.stake),0))}</b></div></div>
+ <p class="muted small">Everyone puts ${money(bank())} into the pot. Winners are paid from it. If winning bets add up to more than the pot, every payout is scaled back to fit, so the house never goes bust. Dead heats split the stake.</p>`;
+ // exposure
+ const exp={};for(const b of bk.bs){if(b.st!=='live')continue;const k=b.market+'|'+b.sel;(exp[k]??={mk:b.market,name:b.selName,pay:0}).pay+=betReturn(b)}
+ const ex=Object.values(exp).sort((a,b)=>b.pay-a.pay).slice(0,6);
+ if(ex.length)h+=`<h3 style="margin:16px 0 8px">Where the house is exposed</h3>${ex.map(e=>`<div class="exp"><span>If <b>${esc(e.name)}</b> ${e.mk==='spoon'?'gets the Spoon':'wins'}${e.mk==='team'?' the scramble':''}</span><span class="track"><i style="width:${Math.min(100,e.pay/Math.max(1,bk.pot)*100).toFixed(0)}%"></i></span><b>${money(e.pay)}</b></div>`).join('')}<p class="muted small">Bars show the payout against the pot. Past 100%, payouts get scaled back.</p>`;
+ // all bets
+ if(bk.bs.length)h+=`<h3 style="margin:20px 0 8px">Every bet</h3><table><thead><tr><th>Punter</th><th>Bet</th><th class="num">Stake</th><th class="num">Price</th>${S.admin?'<th></th>':''}</tr></thead><tbody>${bk.bs.map(b=>`<tr><td class="nm">${esc(b.bettor)}</td><td>${esc(b.selName)}<span class="thru">${esc(MARKETS[b.market]||'')}${b.st==='won'?' · won':b.st==='lost'?' · lost':''}</span></td><td class="num">${money(num(b.stake))}</td><td class="num">${esc(b.price)}</td>${S.admin?`<td><button class="btn del" data-act="void" data-id="${esc(b.id)}">${S.arm==='v'+b.id?'Sure?':'Void'}</button></td>`:''}</tr>`).join('')}</tbody></table>`;
+ // settlement
+ const won=bk.bs.filter(b=>b.st==='won');
+ if(Object.values(bk.oc).some(o=>o.settled)&&bk.bs.length){const per={};for(const b of won)per[b.bettor]=(per[b.bettor]||0)+b.ret*bk.scale;const paid=Object.values(per).reduce((a,b)=>a+b,0);
+  h+=`<h2 class="sect">Settlement${bk.allDone?'':' so far'}</h2><div class="settle">${Object.keys(per).length?Object.entries(per).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<div><span>${esc(n)}</span><b>${money(v)}</b></div>`).join(''):'<p class="muted">No winning bets yet.</p>'}
+  <div class="house"><span>The house (Buster) keeps</span><b>${money(Math.max(0,bk.pot-paid))}</b></div></div>
+  ${bk.scale<1?`<p class="note">Winning bets came to ${money(bk.due)}, more than the ${money(bk.pot)} pot, so every payout is scaled to ${(bk.scale*100).toFixed(0)}%.</p>`:''}
+  ${bk.allDone?'':'<p class="muted small">Markets still in play are not counted yet. Settle up at the farewell dinner.</p>'}`}
+ // house controls
+ if(S.admin){const b=S.config.betting||{};const dt=c?new Date(c-new Date(c).getTimezoneOffset()*60000).toISOString().slice(0,16):'';
+  h+=`<h2 class="sect">House controls</h2><div class="box grid2" style="align-items:end">
+  <label><input type="checkbox" data-bet="open" ${b.open===true?'checked':''}> Betting open</label>
+  <label>Closes automatically at (time on this phone)<input type="datetime-local" data-bet="closesAt" value="${dt}"></label>
+  <label>Bank per person (£)<input type="number" inputmode="decimal" data-bet="bank" value="${bank()}"></label></div>
+  <p class="muted small">The closing time is enforced by the server, so nobody can sneak a bet in late. Open the book again any time to let people bet in-play.</p>`}
+ const f=document.activeElement&&document.activeElement.id==='stake';const pos=f?document.activeElement.selectionStart:null;
+ el.innerHTML=h;if(f){const s=$('#stake');s.focus();try{s.setSelectionRange(pos,pos)}catch(e){}}}
+
+async function placeBet(){const s=S.slip;if(!s)return;const say=m=>{S.slipMsg=m;render()};
+ if(!bettingOpen())return say('Betting has closed.');
+ if(navigator.onLine===false)return say('You need signal to place a bet, so the price can be locked.');
+ const cur=selections(s.mk).find(x=>x.id===s.id);const pr=cur&&cur.price;const pp=parsePrice(pr);
+ if(!pp)return say('That selection is no longer available.');
+ if(pr!==s.price){S.slip={...s,price:pr};return say(`The price has moved to ${pr}. Tap Place bet again to take it.`)}
+ const stake=Math.round(num($('#stake')&&$('#stake').value,0)*100)/100;const left=bank()-staked();
+ if(!(stake>0))return say('Enter a stake.');if(stake>left+1e-9)return say(`You only have ${money(left)} left in your bank.`);
+ say('Placing…');
+ try{await setDoc(doc(fs,'bets','b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),{uid,bettor:String(S.me.name),market:s.mk,sel:s.id,selName:s.name,stake,num:pp[0],den:pp[1],price:pr,placedAt:serverTimestamp()});
+  S.slip=null;S.stake='';S.slipMsg='';status('#betmsg',`Bet placed: ${money(stake)} on ${s.name} at ${pr}.`);render()}
+ catch(e){say(e&&e.code==='permission-denied'?'The house turned that bet down. Betting may have just closed, or the stake is over your bank.':"Couldn't place the bet. Check your signal and try again.")}}
+
+/* ---------- score entry ---------- */
+function renderScores(){
+ const n=OOM.some(r=>r.n===S.r)?S.r:1;
+ $('#srounds').innerHTML=OOM.map(r=>`<button class="pill" data-act="round" data-n="${r.n}" aria-pressed="${n===r.n}">Golf ${r.n} · ${esc(r.date.split(' ')[0])}</button>`).join('')+'<a class="pill" href="#scramble">Golf 3 scramble</a>';
+ $('#cardnote2').innerHTML=cardNote([ROUNDS.find(r=>r.n===n)]);
+ const all=players();const grp=S.group.filter(id=>S.players[id]);
+ $('#sgroup').innerHTML=all.length?all.map(p=>`<button class="pill" data-act="grp" data-id="${esc(p.id)}" aria-pressed="${grp.includes(p.id)}">${esc(p.name)}</button>`).join(''):emptyMsg();
+ const el=$('#sentry');
+ if(!grp.length){el.innerHTML='';return}
+ const c=card(n);const h=S.hole;const ps=grp.map(id=>({id,...S.players[id]}));
+ const done=x=>ps.every(p=>val('scores','g'+n+'_'+p.id,x)!=null);
+ el.innerHTML=`<div class="holes" role="group" aria-label="Holes">${H.map(x=>`<button data-act="hole" data-h="${x}" class="${x===h?'cur':done(x)?'done':''}" aria-label="Hole ${x}">${x}</button>`).join('')}</div>
+ <div class="hole"><div class="hh"><h2>Hole ${h}</h2><span>Par ${c.par[h-1]} · Stroke index ${c.si[h-1]}</span></div>
+ ${ps.map(p=>{const P=ph(p);const s=shots(P,c.si[h-1]);const g=val('scores','g'+n+'_'+p.id,h);const pt=points(g,c.par[h-1],s);const tot=roundFor(n,p);
+  return`<div class="pr"><div class="nm">${esc(p.name)}<span class="dots" title="Strokes received">${s>0?'●'.repeat(s):s<0?'gives 1':''}</span><small>${tot.pts} pts ${thruTxt(tot.thru)} · plays off ${P}</small></div>
+  <div class="step"><button id="d-${esc(p.id)}" data-act="dec" data-id="${esc(p.id)}" aria-label="One fewer shot for ${esc(p.name)}">−</button><span class="v" aria-live="polite">${g==null?'–':g===0?'P':g}</span><button id="i-${esc(p.id)}" data-act="inc" data-id="${esc(p.id)}" aria-label="One more shot for ${esc(p.name)}">+</button><button id="p-${esc(p.id)}" class="pk" data-act="pick" data-id="${esc(p.id)}" aria-pressed="${g===0}" aria-label="Picked up, ${esc(p.name)}">P</button></div>
+  <div class="pts ${pcls(pt)}"><b>${pt==null?'–':pt}</b>pts</div></div>`}).join('')}
+ <div class="nav2"><button data-act="hole" data-h="${h-1}" ${h<=1?'disabled':''}>← Hole ${Math.max(1,h-1)}</button><button data-act="hole" data-h="${h+1}" ${h>=18?'disabled':''}>Hole ${Math.min(18,h+1)} →</button></div></div>
+ <p class="muted small">+ starts at par. P means picked up (0 points). Tap P again to clear the hole.</p>`}
+
+/* ---------- scramble ---------- */
+function teams(){return Object.entries(S.teams).map(([id,t])=>({id,...t})).sort((a,b)=>String(a.name).localeCompare(String(b.name)))}
+function suggestHcp(t){const hs=(Array.isArray(t.players)?t.players:[]).filter(id=>S.players[id]).map(id=>ph(S.players[id])).sort((a,b)=>a-b);
+ const w=[.25,.2,.15,.1];return Math.round(hs.reduce((a,h,i)=>a+h*(w[i]||0),0)*10)/10}
+const teamHcp=t=>t.hcp!=null&&t.hcp!==''&&Number.isFinite(Number(t.hcp))?Number(t.hcp):suggestHcp(t);
+function teamRound(t){const c=card(3);let thru=0,gross=0,par=0;for(const h of H){const g=val('teamscores',t.id,h);if(g!=null&&g>0){thru++;gross+=g;par+=c.par[h-1]}}
+ const hc=teamHcp(t);return{thru,gross,par,toPar:gross-par,hc,net:thru===18?Math.round((gross-hc)*10)/10:null,proj:gross-par-hc*thru/18}}
+const fmtPar=x=>x===0?'E':x>0?'+'+x:String(x);
+function teamBoard(){const ts=teams();if(!ts.length)return'<p class="muted">Teams are drawn once handicaps are in. The organiser sets them up in Setup.</p>';
+ const rows=ts.map(t=>({t,s:teamRound(t)})).sort((a,b)=>(b.s.thru?0:1)-(a.s.thru?0:1)||a.s.proj-b.s.proj);
+ return`<table><thead><tr><th>Team</th><th class="num">Thru</th><th class="num">Gross</th><th class="num hide-s">Hcp</th><th class="num">Net</th></tr></thead><tbody>${
+  rows.map((x,i)=>`<tr class="${i===0&&x.s.thru?'first':''}"><td class="nm"><span class="sw" style="background:${COLOURS[x.t.colour]||'#888'}"></span>${esc(x.t.name)}<small>${(Array.isArray(x.t.players)?x.t.players:[]).map(id=>S.players[id]?esc(S.players[id].name):'').filter(Boolean).join(', ')||'No players yet'}</small></td>
+  <td class="num">${x.s.thru===18?'F':x.s.thru||'–'}</td><td class="num">${x.s.thru?x.s.gross+'<span class="thru">'+fmtPar(x.s.toPar)+'</span>':'–'}</td><td class="num hide-s">${x.s.hc}</td><td class="num tot">${x.s.net!=null?x.s.net:x.s.thru?'<span style="font-size:15px">'+fmtPar(Math.round(x.s.proj*10)/10)+'</span>':'–'}</td></tr>`).join('')}</tbody></table>
+  <p class="muted small">Until a team finishes, Net shows where they stand against par with their handicap spread over the holes played.</p>`}
+function renderScramble(){
+ $('#tboard').innerHTML=cardNote([ROUNDS[2]])+teamBoard();
+ const ts=teams();$('#tpick').innerHTML=ts.map(t=>`<button class="pill" data-act="team" data-id="${esc(t.id)}" aria-pressed="${S.team===t.id}"><span class="sw" style="background:${COLOURS[t.colour]||'#888'}"></span>${esc(t.name)}</button>`).join('');
+ const t=ts.find(t=>t.id===S.team);const el=$('#tentry');if(!t){el.innerHTML=ts.length?'<p class="muted">Pick your team to keep its card.</p>':'';return}
+ const c=card(3),h=S.hole,g=val('teamscores',t.id,h),s=teamRound(t);
+ el.innerHTML=`<div class="holes" role="group" aria-label="Holes">${H.map(x=>`<button data-act="hole" data-h="${x}" class="${x===h?'cur':val('teamscores',t.id,x)!=null?'done':''}">${x}</button>`).join('')}</div>
+ <div class="hole"><div class="hh"><h2>Hole ${h}</h2><span>Par ${c.par[h-1]}</span></div>
+ <div class="pr"><div class="nm">${esc(t.name)}<small>${s.thru?s.gross+' ('+fmtPar(s.toPar)+') '+thruTxt(s.thru):'No holes yet'}</small></div>
+ <div class="step"><button id="td" data-act="tdec" aria-label="One fewer shot">−</button><span class="v" aria-live="polite">${g==null?'–':g}</span><button id="ti" data-act="tinc" aria-label="One more shot">+</button></div><div></div></div>
+ <div class="nav2"><button data-act="hole" data-h="${h-1}" ${h<=1?'disabled':''}>← Hole ${Math.max(1,h-1)}</button><button data-act="hole" data-h="${h+1}" ${h>=18?'disabled':''}>Hole ${Math.min(18,h+1)} →</button></div></div>`}
+
+/* ---------- setup ---------- */
+let setupDirty=false;
+function renderSetup(force){const box=$('#setup');
+ if(!force&&box.contains(document.activeElement)&&document.activeElement.matches('input,select')){setupDirty=true;return}
+ setupDirty=false;
+ const meLine=`<p class="muted small">Signed in as <b>${esc(S.me&&S.me.name)}</b>${S.admin?' · organiser':''}.</p>`;
+ if(!S.admin){box.innerHTML=`<h2 class="sect" style="margin-top:0">Setup</h2>${meLine}<p>Only the organiser changes players, handicaps, course cards and teams.</p>
+  <form id="adminf" class="box" style="max-width:380px"><label for="acode">Organiser code</label><input id="acode" type="password" autocomplete="off" required><p><button class="btn pri" type="submit">Unlock setup</button></p><p id="amsg" class="small" role="status"></p></form>`;return}
+ const ps=players();
+ box.innerHTML=`<h2 class="sect" style="margin-top:0">Players and handicaps</h2>${meLine}
+ ${ps.length?'':'<div class="note">No players yet. <button class="btn pri" data-act="seed">Load the 10 players from the odds sheet</button></div>'}
+ <p class="muted" style="margin:-4px 0 12px">Handicap index as sent in. Playing handicap uses the allowance below. Untick Order of Merit for anyone playing the scramble only. Opening odds show on the Odds page.</p>
+ <div class="scroll"><table class="ptab"><thead><tr><th>Name</th><th>Handicap</th><th class="hide-s">Opening odds</th><th>Order of Merit</th><th></th></tr></thead><tbody>${ps.map(p=>`<tr>
+  <td><input type="text" aria-label="Name" value="${esc(p.name)}" data-path="players/${esc(p.id)}" data-f="name"></td>
+  <td style="width:90px"><input type="number" step="0.1" inputmode="decimal" aria-label="Handicap for ${esc(p.name)}" value="${esc(p.hcp)}" data-path="players/${esc(p.id)}" data-f="hcp"></td>
+  <td class="hide-s" style="width:90px"><input type="text" aria-label="Opening odds" value="${esc(p.odds)}" data-path="players/${esc(p.id)}" data-f="odds"></td>
+  <td class="num"><input type="checkbox" aria-label="Counts for Order of Merit" ${p.oom!==false?'checked':''} data-path="players/${esc(p.id)}" data-f="oom"></td>
+  <td><button class="btn del" data-act="delp" data-id="${esc(p.id)}">${S.arm==='p'+p.id?'Tap again':'Remove'}</button></td></tr>`).join('')}</tbody></table></div>
+ <p><button class="btn pri" data-act="addp">Add player</button></p>
+ <div class="box" style="max-width:360px"><label for="allow">Handicap allowance (%)</label><input id="allow" type="number" inputmode="numeric" value="${allowance()}" data-path="config/settings" data-f="allowance"></div>
+
+ <h2 class="sect">Course cards</h2>
+ <p class="muted" style="margin:-4px 0 12px">Enter par and stroke index from each scorecard, then tick confirmed. Stroke index must use 1 to 18 once each.</p>
+ ${ROUNDS.map(r=>{const c=card(r.n);const siBad=new Set(c.si).size!==18||c.si.some(x=>x<1||x>18);const tp=c.par.reduce((a,b)=>a+b,0);
+  const row=(arr,k,a,b)=>`<div class="card18"><b>${k==='par'?'Par':'SI'}</b>${arr.slice(a,b).map((v,i)=>`<input type="number" inputmode="numeric" aria-label="${k==='par'?'Par':'Stroke index'} hole ${a+i+1}" value="${v}" data-card="g${r.n}" data-arr="${k}" data-i="${a+i}">`).join('')}</div>`;
+  return`<details><summary>Golf ${r.n} · ${esc(r.course)} <span class="muted">· par ${tp}${c.placeholder?' · not confirmed':' · confirmed'}</span></summary>
+  <div class="card18"><b></b>${H.slice(0,9).map(x=>`<b class="num">${x}</b>`).join('')}</div>${row(c.par,'par',0,9)}${row(c.si,'si',0,9)}
+  <div class="card18"><b></b>${H.slice(9).map(x=>`<b class="num">${x}</b>`).join('')}</div>${row(c.par,'par',9,18)}${row(c.si,'si',9,18)}
+  ${siBad?'<p style="color:var(--red);font-size:14px">Stroke index has a repeat or a gap.</p>':''}
+  <p><label><input type="checkbox" ${c.placeholder?'':'checked'} data-card="g${r.n}" data-f="confirmed"> Card confirmed from the real scorecard</label></p></details>`}).join('')}
+
+ <h2 class="sect">Scramble teams (Golf 3)</h2>
+ <p class="muted" style="margin:-4px 0 12px">Leave team handicap blank to use the suggested one: 25%, 20%, 15% and 10% of the four playing handicaps, lowest first.</p>
+ <div class="grid2">${teams().map(t=>{const mem=Array.isArray(t.players)?t.players:[];return`<div class="box">
+  <h3><span class="sw" style="background:${COLOURS[t.colour]||'#888'}"></span>${esc(t.name)}</h3>
+  <label>Name<input type="text" value="${esc(t.name)}" data-path="teams/${esc(t.id)}" data-f="name"></label>
+  <label>Colour<select data-path="teams/${esc(t.id)}" data-f="colour">${Object.keys(COLOURS).map(c=>`<option ${t.colour===c?'selected':''}>${c}</option>`).join('')}</select></label>
+  ${[0,1,2,3].map(i=>`<label>Player ${i+1}<select data-path="teams/${esc(t.id)}" data-slot="${i}"><option value="">None</option>${ps.map(p=>`<option value="${esc(p.id)}" ${mem[i]===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>`).join('')}
+  <label>Team handicap (suggested ${suggestHcp(t)})<input type="number" step="0.1" inputmode="decimal" value="${t.hcp==null?'':esc(t.hcp)}" placeholder="${suggestHcp(t)}" data-path="teams/${esc(t.id)}" data-f="hcp"></label>
+  <p><button class="btn del" data-act="delt" data-id="${esc(t.id)}">${S.arm==='t'+t.id?'Tap again':'Remove team'}</button></p></div>`}).join('')}</div>
+ <p><button class="btn pri" data-act="addt">Add team</button></p>`}
+
+/* ---------- render ---------- */
+function render(force){if(!S.me)return;const f=document.activeElement&&document.activeElement.id;
+ renderLead();
+ if(S.view==='leaderboard')renderBoard();
+ else if(S.view==='scores')renderScores();
+ else if(S.view==='odds')renderOdds();
+ else if(S.view==='bets')renderBets();
+ else if(S.view==='scramble')renderScramble();
+ else renderSetup(force);
+ if(f&&S.view!=='setup'&&S.view!=='bets'){const n=document.getElementById(f);if(n&&n!==document.activeElement)n.focus({preventScroll:true})}}
+
+/* ---------- events ---------- */
+document.addEventListener('input',e=>{if(e.target.id==='stake'){S.stake=e.target.value;S.slipMsg='';render()}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.bet){const k=t.dataset.bet;let v=k==='open'?t.checked:k==='bank'?Math.max(1,num(t.value,25)):(t.value?new Date(t.value).getTime():null);save('config/betting',{[k]:v});return}
+ if(t.dataset.card){const id=t.dataset.card;const c=card(num(id.slice(1)));
+  if(t.dataset.f==='confirmed'){save('courses/'+id,{par:c.par,si:c.si,placeholder:!t.checked});return}
+  const arr=[...c[t.dataset.arr]];arr[num(t.dataset.i)]=Math.max(1,Math.round(num(t.value,arr[num(t.dataset.i)])));
+  const body={par:c.par,si:c.si,placeholder:c.placeholder};body[t.dataset.arr]=arr;save('courses/'+id,body);return}
+ const path=t.dataset.path;if(!path)return;
+ if(t.dataset.slot!=null){const tid=path.split('/')[1];const cur=S.teams[tid];const m=[...(Array.isArray(cur&&cur.players)?cur.players:[])];
+  while(m.length<4)m.push('');m[num(t.dataset.slot)]=t.value;save(path,{players:m});return}
+ const f=t.dataset.f;let v=t.type==='checkbox'?t.checked:t.value;
+ if(f==='hcp'||f==='allowance')v=t.value===''?null:num(t.value);
+ if(path==='config/settings'){save(path,{allowance:v==null?95:v});return}
+ save(path,{[f]:v})});
+document.addEventListener('focusout',()=>{if(setupDirty)setTimeout(()=>{if(!$('#setup').contains(document.activeElement))renderSetup(true)},0)});
+
+document.addEventListener('submit',async e=>{e.preventDefault();
+ if(e.target.id==='joinf'){const name=$('#jname').value.trim().slice(0,40),code=$('#jcode').value.trim();const msg=$('#jmsg');
+  if(!name||!code)return;msg.textContent='Checking…';msg.style.color='';
+  try{await setDoc(doc(fs,'members',uid),{name,code,joinedAt:Date.now()});S.me={name};enterApp()}
+  catch(err){msg.style.color='var(--red)';msg.textContent=err&&err.code==='permission-denied'?"That trip code isn't right. Check it with the organiser.":"Couldn't connect. Check your signal and try again."}}
+ if(e.target.id==='slipf'){placeBet();return}
+ if(e.target.id==='adminf'){const code=$('#acode').value.trim();const msg=$('#amsg');msg.textContent='Checking…';
+  try{await setDoc(doc(fs,'admins',uid),{code,name:S.me.name});S.admin=true;render(true)}
+  catch(err){msg.style.color='var(--red)';msg.textContent=err&&err.code==='permission-denied'?"That organiser code isn't right.":"Couldn't connect. Try again."}}});
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+ if(a==='btab'){S.btab=b.dataset.k;S.open=null}
+ else if(a==='open'){S.open=S.open===id?null:id}
+ else if(a==='round'){S.r=num(b.dataset.n);keep('r',S.r);S.hole=1;keep('hole',1)}
+ else if(a==='grp'){const g=S.group.filter(x=>S.players[x]);const i=g.indexOf(id);if(i>=0)g.splice(i,1);else{if(g.length>=4){status('#status','Four in a group at most. Untick someone first.',true);return}g.push(id)}S.group=g;keep('group',g)}
+ else if(a==='hole'){S.hole=Math.min(18,Math.max(1,num(b.dataset.h,1)));keep('hole',S.hole)}
+ else if(a==='dec'||a==='inc'||a==='pick'){const n=OOM.some(r=>r.n===S.r)?S.r:1;const c=card(n);const g=val('scores','g'+n+'_'+id,S.hole);const par=c.par[S.hole-1];
+  const v=a==='pick'?(g===0?null:0):a==='inc'?(g==null||g===0?par:Math.min(15,g+1)):(g==null||g===0?par:Math.max(1,g-1));
+  setHole('scores','g'+n+'_'+id,{round:n,player:id},S.hole,v,'#status');return}
+ else if(a==='team'){S.team=id;keep('team',id);S.hole=1}
+ else if(a==='tdec'||a==='tinc'){if(!S.teams[S.team])return;const g=val('teamscores',S.team,S.hole);const par=card(3).par[S.hole-1];
+  const v=a==='tinc'?(g==null?par:Math.min(15,g+1)):(g==null?par:Math.max(1,g-1));setHole('teamscores',S.team,{team:S.team},S.hole,v,'#tstatus');return}
+ else if(a==='mk'){S.mk=b.dataset.k;S.slip=null;S.slipMsg=''}
+ else if(a==='slip'){const x=selections(S.mk).find(x=>x.id===id);if(x){S.slip={mk:S.mk,id,name:x.name,price:x.price};S.slipMsg=''}}
+ else if(a==='unslip'){S.slip=null;S.slipMsg=''}
+ else if(a==='quick'){S.stake=String(num(b.dataset.v));S.slipMsg=''}
+ else if(a==='cancel'||a==='void'){const k=(a==='cancel'?'b':'v')+id;if(S.arm!==k){S.arm=k;render(true);return}S.arm=null;deleteDoc(doc(fs,'bets',id)).catch(()=>toast(a==='cancel'?"Couldn't cancel. Betting may have closed.":"Couldn't void that bet."))}
+ else if(a==='seed'){TRIP_PLAYERS.forEach(([pid,name,hcp,odds],i)=>save('players/'+pid,{name,hcp,odds,oom:true,order:i+1}));save('config/settings',{allowance:95})}
+ else if(a==='addp'){save('players/p'+Date.now().toString(36),{name:'New player',hcp:18,odds:'',oom:false,order:99})}
+ else if(a==='delp'||a==='delt'){const k=(a==='delp'?'p':'t')+id;if(S.arm!==k){S.arm=k;render(true);return}S.arm=null;
+  deleteDoc(doc(fs,a==='delp'?'players':'teams',id)).catch(()=>toast("Couldn't remove that."))}
+ else if(a==='addt'){const used=teams().map(t=>t.colour);const col=Object.keys(COLOURS).find(c=>!used.includes(c))||'Red';
+  save('teams/t'+Date.now().toString(36),{name:col+' team',colour:col,players:['','','',''],hcp:null})}
+ render(true)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('tr.row')){e.preventDefault();e.target.click()}});
+addEventListener('hashchange',setView);
+addEventListener('online',()=>showSync('#status'));addEventListener('offline',()=>pendingWrites&&showSync('#status'));
+
+/* ---------- start ---------- */
+function enterApp(){$('#joinv').hidden=true;$('#app').hidden=false;setView();
+ const conn=$('#conn');const got=new Set();const cols=['players','courses','scores','teams','teamscores','config','bets'];
+ const slow=setTimeout(()=>{if(got.size<cols.length){conn.hidden=false;conn.className='note';conn.textContent="Can't reach the live scores yet. Check your signal. Scores you enter are kept on this phone until it connects."}},10000);
+ for(const col of cols)onSnapshot(collection(fs,col),snap=>{const o={};snap.forEach(d=>{const x=d.data();if(x&&typeof x==='object')o[d.id]=x});S[col]=o;
+   if(!snap.metadata.fromCache){got.add(col);if(got.size===cols.length){clearTimeout(slow);S.ready=true;if(conn.className==='note')conn.hidden=true}}render()},
+  err=>{conn.hidden=false;conn.className='note err';conn.textContent=err&&err.code==='permission-denied'?"You're not on the trip list on this phone. Clear the site's data and join again with the trip code.":"Live scores stopped updating. Reload the page."});
+ getDoc(doc(fs,'admins',uid)).then(d=>{S.admin=d.exists();render(true)}).catch(()=>{})}
+
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(!firebaseConfig||String(firebaseConfig.apiKey).startsWith('PASTE')){$('#cfgv').hidden=false}
+else{
+ const app=initializeApp(firebaseConfig);
+ fs=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
+ const auth=getAuth(app);
+ onAuthStateChanged(auth,async user=>{
+  if(!user){signInAnonymously(auth).catch(()=>{$('#joinv').hidden=false;$('#jmsg').textContent="Couldn't connect. Check your signal and reload."});return}
+  uid=user.uid;
+  try{const m=await getDoc(doc(fs,'members',uid));if(m.exists()){S.me={name:m.data().name};enterApp();return}}catch(e){}
+  $('#joinv').hidden=false;$('#jname').focus()});
+}
+</script>
+</body>
+</html>
